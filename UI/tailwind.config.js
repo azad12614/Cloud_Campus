@@ -1,3 +1,5 @@
+import daisyui from "daisyui";
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
@@ -31,6 +33,12 @@ export default {
       },
     },
   },
+  // Admin only: no global reset, no .container (the public Teacher page has its own), utilities apply inside .admin-root only.
+  corePlugins: { preflight: false, container: false },
+  important: ".admin-root",
   darkMode: "class",
-  plugins: [require("daisyui")],
+  plugins: [daisyui],
+  // Prefix DaisyUI components (d-btn, d-card) so they cannot clash with the public CSS.
+  // Light theme only. The admin background is white, so the OS dark mode must not switch DaisyUI to dark.
+  daisyui: { prefix: "d-", themes: ["light"], darkTheme: "light" },
 };

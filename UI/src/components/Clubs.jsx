@@ -1,6 +1,5 @@
 // File: src/components/Clubs.jsx
 
-import React from "react";
 import {
   FaFacebookF,
   FaLinkedinIn,

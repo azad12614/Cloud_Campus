@@ -1,5 +1,4 @@
 // CourseList.js 
-import React from 'react';
 
 const CourseList = ({ courses, onDeleteCourse, calculateGPA, totalCredit }) => {
     return (

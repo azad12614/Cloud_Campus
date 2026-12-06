@@ -1,5 +1,5 @@
 // GPACalculator.js
-import React, { useState } from "react";
+import { useState } from "react";
 import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
 import Section from "../../components/Section";

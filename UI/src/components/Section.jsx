@@ -1,5 +1,4 @@
 // File: src/components/Section.jsx
-import React from "react";
 import "./Section.css";
 
 function Section({ text }) {

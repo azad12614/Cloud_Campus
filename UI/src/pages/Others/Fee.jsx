@@ -1,5 +1,4 @@
 // src/pages/Fee.jsx
-import React from "react";
 import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
 import Section from "../../components/Section";
@@ -124,6 +123,7 @@ function Fee() {
           className="fee-calculator-btn"
           href="https://www.iiuc.ac.bd/home/fee-calculator"
           target="_blank"
+          rel="noreferrer"
         >
           Fee Calculator
         </a>

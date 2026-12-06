@@ -1,5 +1,5 @@
 // CourseForm.js 
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 const CourseForm = ({ onAddCourse }) => {
     const [courseName, setCourseName] = useState('');

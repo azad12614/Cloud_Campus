@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
 import Section from "../../components/Section";
+import { API_URL } from "../../config.js";
 import "./Courses.css";
 
 function Course() {
@@ -13,9 +14,7 @@ function Course() {
   useEffect(() => {
     const fetchCourses = async () => {
       try {
-        const res = await fetch(
-          `https://cloud-campus-backend.onrender.com/all-courses`
-        );
+        const res = await fetch(`${API_URL}/all-courses`);
         if (!res.ok) {
           throw new Error(`HTTP error! status: ${res.status}`);
         }

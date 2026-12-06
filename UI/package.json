@@ -10,7 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@tailwindcss/postcss": "^4.1.3",
     "caniuse-lite": "^1.0.30001676",
     "localforage": "^1.10.0",
     "match-sorter": "^6.3.1",
