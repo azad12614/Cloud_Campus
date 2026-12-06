@@ -38,28 +38,33 @@ function Login() {
   }
 
   return (
-    <main className="mx-auto max-w-md p-8">
-      <h1 className="mb-4 text-2xl">Admin sign in</h1>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <label htmlFor="admin-password">Password</label>
-        <input
-          id="admin-password"
-          type="password"
-          className="d-input d-input-bordered"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          autoComplete="current-password"
-          required
-        />
-        {error !== null && (
-          <p role="alert" className="text-orange">
-            {error}
-          </p>
-        )}
-        <button type="submit" className="d-btn d-btn-primary" disabled={isBusy}>
-          {isBusy ? "Signing in..." : "Sign in"}
-        </button>
-      </form>
+    <main className="grid min-h-screen place-items-center p-6">
+      <div className="w-full max-w-sm rounded-lg border border-slate-200 border-t-4 border-t-brand bg-white p-8 shadow-sm">
+        <p className="text-xs font-semibold uppercase tracking-widest text-brand-dark">Cloud Campus</p>
+        <h1 className="mb-6 text-3xl font-semibold text-brand-ink">Admin sign in</h1>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <label htmlFor="admin-password" className="text-sm font-medium">
+            Password
+          </label>
+          <input
+            id="admin-password"
+            type="password"
+            className="d-input d-input-bordered"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            autoComplete="current-password"
+            required
+          />
+          {error !== null && (
+            <p role="alert" className="text-sm text-red-700">
+              {error}
+            </p>
+          )}
+          <button type="submit" className="d-btn d-btn-primary" disabled={isBusy}>
+            {isBusy ? "Signing in..." : "Sign in"}
+          </button>
+        </form>
+      </div>
     </main>
   );
 }

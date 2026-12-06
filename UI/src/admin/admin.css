@@ -5,13 +5,20 @@
 @tailwind components;
 @tailwind utilities;
 
-/* The public body sets a dark background, light text and a large font. Admin uses its own. */
+/* The public body sets a dark background, light text and a large font. Admin uses its own.
+   The fonts are loaded by the public index.css. */
 .admin-root {
   min-height: 100vh;
-  background: #fff;
-  color: #1f2937;
+  background: #f9fcfe;
+  color: #0f172a;
+  font-family: "Inter", sans-serif;
   font-size: 1rem;
   line-height: 1.5;
+}
+
+.admin-root h1,
+.admin-root h2 {
+  font-family: "Jost", sans-serif;
 }
 
 .admin-root *,

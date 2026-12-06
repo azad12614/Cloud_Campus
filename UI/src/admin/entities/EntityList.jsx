@@ -55,9 +55,9 @@ function EntityTable({ slug, entity }) {
   }
 
   return (
-    <section className="p-6">
+    <section className="p-6 md:p-8">
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold">{entity.plural}</h1>
+        <h1 className="text-3xl font-semibold text-brand-ink">{entity.plural}</h1>
         <input
           type="search"
           className="d-input d-input-bordered d-input-sm ml-auto"
@@ -72,7 +72,7 @@ function EntityTable({ slug, entity }) {
       </div>
 
       {message !== null && (
-        <p role="alert" className="mb-3 text-orange">
+        <p role="alert" className="mb-3 text-sm text-red-700">
           {message}
         </p>
       )}
@@ -81,7 +81,7 @@ function EntityTable({ slug, entity }) {
       {status === "ready" && visibleRows.length === 0 && <p>No {entity.plural} found.</p>}
 
       {status === "ready" && visibleRows.length > 0 && (
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
           <table className="d-table d-table-zebra">
             <thead>
               <tr>
