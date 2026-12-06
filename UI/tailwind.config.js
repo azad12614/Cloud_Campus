@@ -33,6 +33,11 @@ export default {
       },
     },
   },
+  // Admin only: no global reset, no .container (the public Teacher page has its own), utilities apply inside .admin-root only.
+  corePlugins: { preflight: false, container: false },
+  important: ".admin-root",
   darkMode: "class",
   plugins: [daisyui],
+  // Prefix DaisyUI components (d-btn, d-card) so they cannot clash with the public CSS.
+  daisyui: { prefix: "d-" },
 };

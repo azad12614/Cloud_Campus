@@ -3,6 +3,7 @@ import { SiGoogleclassroom } from "react-icons/si";
 import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
 import Section from "../../components/Section";
+import { API_URL } from "../../config.js";
 import "./Class.css";
 
 <link
@@ -16,7 +17,7 @@ function Class() {
   const semesters = ["1", "2", "3", "4", "5", "6", "7", "8"];
 
   useEffect(() => {
-    fetch(`https://cloud-campus-backend.onrender.com/all-sections`)
+    fetch(`${API_URL}/all-sections`)
       .then((res) => res.json())
       .then((data) => setSections(data));
   }, []);

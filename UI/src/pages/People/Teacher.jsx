@@ -4,12 +4,13 @@ import { SiOrcid, SiResearchgate } from "react-icons/si";
 import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
 import Section from "../../components/Section";
+import { API_URL } from "../../config.js";
 import "./Teacher.css";
 
 function Teacher() {
   const [Sir, setSir] = useState([]);
   useEffect(() => {
-    fetch(`https://cloud-campus-backend.onrender.com/all-sir`)
+    fetch(`${API_URL}/all-sir`)
       .then((res) => res.json())
       .then((data) => setSir(data));
   }, []);

@@ -1,0 +1,6 @@
+/* Tailwind and DaisyUI for the admin area only.
+   preflight is off and utilities are scoped to .admin-root (see tailwind.config.js),
+   so the public CSS is not changed. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
