@@ -1,5 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
+import RequireAdmin from "./auth/RequireAdmin.jsx";
 import Bus from "./pages/Schedule/Bus.jsx";
 import Contact from "./pages/Contact/Contact.jsx";
 import Course from "./pages/Course/Courses.jsx";
@@ -40,11 +41,24 @@ export const router = createBrowserRouter(
           },
           children: [
             {
-              index: true,
+              path: "login",
               lazy: async () => {
-                const { default: Dashboard } = await import("./admin/Dashboard.jsx");
-                return { Component: Dashboard };
+                const { default: Login } = await import("./auth/Login.jsx");
+                return { Component: Login };
               },
+            },
+            {
+              // Every admin page goes inside this guard.
+              element: <RequireAdmin />,
+              children: [
+                {
+                  index: true,
+                  lazy: async () => {
+                    const { default: Dashboard } = await import("./admin/Dashboard.jsx");
+                    return { Component: Dashboard };
+                  },
+                },
+              ],
             },
           ],
         },
