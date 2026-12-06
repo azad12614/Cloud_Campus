@@ -5,6 +5,7 @@ const cors = require("cors");
 const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const { createAuth } = require("./auth");
 const { parseAllowedOrigins } = require("./cors-origins");
+const { parseTrustProxy } = require("./trust-proxy");
 const port = process.env.PORT || 3000;
 
 const auth = createAuth({
@@ -12,6 +13,9 @@ const auth = createAuth({
   jwtSecret: process.env.JWT_SECRET,
 });
 
+// Behind a proxy (Render), req.ip is the proxy address unless Express trusts it.
+// The login limiter and the logs read req.ip. Set TRUST_PROXY to the number of hops.
+app.set("trust proxy", parseTrustProxy(process.env.TRUST_PROXY));
 app.use(cors({ origin: parseAllowedOrigins(process.env.CORS_ORIGINS) }));
 app.use(express.json());
 app.post("/login", auth.login);
