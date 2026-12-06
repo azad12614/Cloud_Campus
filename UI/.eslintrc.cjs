@@ -9,7 +9,7 @@ module.exports = {
   ],
   ignorePatterns: ['dist', '.eslintrc.cjs'],
   parserOptions: { ecmaVersion: 'latest', sourceType: 'module' },
-  settings: { react: { version: '18.2' } },
+  settings: { react: { version: '19.3' } },
   plugins: ['react-refresh'],
   rules: {
     // React 19 ignores propTypes, so this check would not protect us after the upgrade.
