@@ -1,5 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
+import AdminShell from "./admin/AdminShell.jsx";
 import RequireAdmin from "./auth/RequireAdmin.jsx";
 import Bus from "./pages/Schedule/Bus.jsx";
 import Contact from "./pages/Contact/Contact.jsx";
@@ -52,11 +53,37 @@ export const router = createBrowserRouter(
               element: <RequireAdmin />,
               children: [
                 {
-                  index: true,
-                  lazy: async () => {
-                    const { default: Dashboard } = await import("./admin/Dashboard.jsx");
-                    return { Component: Dashboard };
-                  },
+                  element: <AdminShell />,
+                  children: [
+                    {
+                      index: true,
+                      lazy: async () => {
+                        const { default: Dashboard } = await import("./admin/Dashboard.jsx");
+                        return { Component: Dashboard };
+                      },
+                    },
+                    {
+                      path: ":entity",
+                      lazy: async () => {
+                        const { default: EntityList } = await import("./admin/entities/EntityList.jsx");
+                        return { Component: EntityList };
+                      },
+                    },
+                    {
+                      path: ":entity/new",
+                      lazy: async () => {
+                        const { default: EntityForm } = await import("./admin/entities/EntityForm.jsx");
+                        return { Component: EntityForm };
+                      },
+                    },
+                    {
+                      path: ":entity/:id/edit",
+                      lazy: async () => {
+                        const { default: EntityForm } = await import("./admin/entities/EntityForm.jsx");
+                        return { Component: EntityForm };
+                      },
+                    },
+                  ],
                 },
               ],
             },

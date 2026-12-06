@@ -39,5 +39,6 @@ export default {
   darkMode: "class",
   plugins: [daisyui],
   // Prefix DaisyUI components (d-btn, d-card) so they cannot clash with the public CSS.
-  daisyui: { prefix: "d-" },
+  // Light theme only. The admin background is white, so the OS dark mode must not switch DaisyUI to dark.
+  daisyui: { prefix: "d-", themes: ["light"], darkTheme: "light" },
 };

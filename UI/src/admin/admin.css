@@ -4,3 +4,18 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* The public body sets a dark background, light text and a large font. Admin uses its own. */
+.admin-root {
+  min-height: 100vh;
+  background: #fff;
+  color: #1f2937;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.admin-root *,
+.admin-root *::before,
+.admin-root *::after {
+  box-sizing: border-box;
+}
