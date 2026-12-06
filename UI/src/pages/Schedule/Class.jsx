@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { SiGoogleclassroom } from "react-icons/si";
 import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
@@ -24,7 +24,7 @@ function Class() {
 
   function single(section) {
     return (
-      <>
+      <Fragment key={section?._id}>
         <a key={section?._id} href={section?.image} target="_blank" rel="noreferrer">
           <li key={section?._id}>
             <div className="icon">
@@ -33,7 +33,7 @@ function Class() {
             <div className="title">{section?.name}</div>
           </li>
         </a>
-      </>
+      </Fragment>
     );
   }
 

@@ -6,6 +6,12 @@ import { useEntity } from "./useEntity.js";
 
 function EntityList() {
   const { slug, entity } = useEntity();
+  if (entity === null) return <Navigate to="/admin" replace />;
+  // The key remounts the table when the entity changes, so its state starts fresh.
+  return <EntityTable key={slug} slug={slug} entity={entity} />;
+}
+
+function EntityTable({ slug, entity }) {
   const [rows, setRows] = useState([]);
   const [status, setStatus] = useState("loading");
   const [search, setSearch] = useState("");
@@ -13,13 +19,7 @@ function EntityList() {
   const [message, setMessage] = useState(null);
 
   useEffect(() => {
-    if (entity === null) return undefined;
     let isCurrent = true;
-    setStatus("loading");
-    setRows([]);
-    setSearch("");
-    setConfirmId(null);
-    setMessage(null);
     fetch(`${API_URL}${entity.api.list}`)
       .then((response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -37,8 +37,6 @@ function EntityList() {
       isCurrent = false;
     };
   }, [entity]);
-
-  if (entity === null) return <Navigate to="/admin" replace />;
 
   const needle = search.trim().toLowerCase();
   const visibleRows = rows.filter((row) =>

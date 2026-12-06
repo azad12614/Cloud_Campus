@@ -1,8 +1,11 @@
 /* File: src/components/Testimonials.jsx */
-import Slider from "react-slick";
+import ReactSlick from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "./Testimonials.css";
+
+// react-slick is CommonJS. Under vite 8 the default import can be the whole module, so unwrap it.
+const Slider = ReactSlick.default ?? ReactSlick;
 
 const Testimonials = () => {
   const testimonials = [

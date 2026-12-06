@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { FaBook, FaGraduationCap } from "react-icons/fa";
 import { SiOrcid, SiResearchgate } from "react-icons/si";
 import Footer from "../../components/Footer";
@@ -103,7 +103,7 @@ function Teacher() {
         <h2>Chairman & Coordinator</h2>
         <div className="row">
           {Sir.map((Teacher) => (
-            <>
+            <Fragment key={Teacher?._id}>
               {Teacher?.role == "Chairman & Associate Professor" ? (
                 single(Teacher)
               ) : (
@@ -114,43 +114,43 @@ function Teacher() {
               ) : (
                 <></>
               )}
-            </>
+            </Fragment>
           ))}
         </div>
         <h2>Professor</h2>
         <div className="row">
           {Sir.map((Teacher) => (
-            <>{Teacher?.role == "Professor" ? single(Teacher) : <></>}</>
+            <Fragment key={Teacher?._id}>{Teacher?.role == "Professor" ? single(Teacher) : <></>}</Fragment>
           ))}
         </div>
         <h2>Associate Professor</h2>
         <div className="row">
           {Sir.map((Teacher) => (
-            <>
+            <Fragment key={Teacher?._id}>
               {Teacher?.role == "Associate Professor" ? single(Teacher) : <></>}
-            </>
+            </Fragment>
           ))}
         </div>
         <h2>Assistant Professor</h2>
         <div className="row">
           {Sir.map((Teacher) => (
-            <>
+            <Fragment key={Teacher?._id}>
               {Teacher?.role == "Assistant Professor" ? single(Teacher) : <></>}
-            </>
+            </Fragment>
           ))}
         </div>
         <h2>Lecturer</h2>
         <div className="row">
           {Sir.map((Teacher) => (
-            <>{Teacher?.role == "Lecturer" ? single(Teacher) : <></>}</>
+            <Fragment key={Teacher?._id}>{Teacher?.role == "Lecturer" ? single(Teacher) : <></>}</Fragment>
           ))}
         </div>
         <h2>Assistant Lecturer</h2>
         <div className="row">
           {Sir.map((Teacher) => (
-            <>
+            <Fragment key={Teacher?._id}>
               {Teacher?.role == "Assistant Lecturer" ? single(Teacher) : <></>}
-            </>
+            </Fragment>
           ))}
         </div>
       </div>
