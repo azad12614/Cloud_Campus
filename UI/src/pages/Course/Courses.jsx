@@ -11,6 +11,18 @@ function Course() {
   const [semesterCredits, setSemesterCredits] = useState({});
   const semesters = ["1", "2", "3", "4", "5", "6", "7", "8"];
 
+  const calculateSemesterCredits = (coursesData) => {
+    const credits = {};
+    coursesData.forEach((course) => {
+      if (course.semester && course.credit) {
+        const semester = course.semester.toString();
+        credits[semester] =
+          (credits[semester] || 0) + parseInt(course.credit, 10) || 0; // Parse credit as integer, handle missing values
+      }
+    });
+    setSemesterCredits(credits);
+  };
+
   useEffect(() => {
     const fetchCourses = async () => {
       try {
@@ -28,18 +40,6 @@ function Course() {
 
     fetchCourses();
   }, []);
-
-  const calculateSemesterCredits = (coursesData) => {
-    const credits = {};
-    coursesData.forEach((course) => {
-      if (course.semester && course.credit) {
-        const semester = course.semester.toString();
-        credits[semester] =
-          (credits[semester] || 0) + parseInt(course.credit, 10) || 0; // Parse credit as integer, handle missing values
-      }
-    });
-    setSemesterCredits(credits);
-  };
 
   const renderCourseItem = (course) => (
     <div className="ag-courses_item" key={course._id}>

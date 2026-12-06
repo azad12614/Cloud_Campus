@@ -7,26 +7,25 @@ import { useEntity } from "./useEntity.js";
 function EntityForm() {
   const { slug, entity } = useEntity();
   const { id } = useParams();
+  if (entity === null) return <Navigate to="/admin" replace />;
+  // The key remounts the form when the entity or record changes, so its state starts fresh.
+  return <EntityFields key={`${slug}/${id ?? "new"}`} slug={slug} entity={entity} id={id} />;
+}
+
+function EntityFields({ slug, entity, id }) {
   const navigate = useNavigate();
   const isEdit = id !== undefined;
 
-  const [values, setValues] = useState({});
+  const [values, setValues] = useState(() =>
+    Object.fromEntries(entity.fields.map(({ name }) => [name, ""]))
+  );
   const [status, setStatus] = useState(isEdit ? "loading" : "ready");
   const [error, setError] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
-    if (entity === null) return undefined;
-    setError(null);
-    const blank = Object.fromEntries(entity.fields.map(({ name }) => [name, ""]));
-    if (!isEdit) {
-      setValues(blank);
-      setStatus("ready");
-      return undefined;
-    }
-
+    if (!isEdit) return undefined;
     let isCurrent = true;
-    setStatus("loading");
     fetch(`${API_URL}${entity.api.one}/${id}`)
       .then((response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -48,8 +47,6 @@ function EntityForm() {
       isCurrent = false;
     };
   }, [entity, id, isEdit]);
-
-  if (entity === null) return <Navigate to="/admin" replace />;
 
   async function handleSubmit(event) {
     event.preventDefault();
