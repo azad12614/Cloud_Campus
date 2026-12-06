@@ -26,7 +26,7 @@ function Hero() {
 
           {/* Update notice */}
           <div className="update-banner">
-            📢 This website's content was last updated in{" "}
+            📢 This website&apos;s content was last updated in{" "}
             <strong>Spring 2024</strong>.
           </div>
 

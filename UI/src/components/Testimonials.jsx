@@ -1,5 +1,4 @@
 /* File: src/components/Testimonials.jsx */
-import React from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -99,7 +98,7 @@ const Testimonials = () => {
       <Slider {...settings} className="testimonials-slider">
         {testimonials.map((testimonial) => (
           <div key={testimonial.id} className="testimonial-card">
-            <p className="testimonial-quote">"{testimonial.quote}"</p>
+            <p className="testimonial-quote">&quot;{testimonial.quote}&quot;</p>
             <div className="testimonial-author">
               <h3>{testimonial.name}</h3>
               <p>{testimonial.role}</p>

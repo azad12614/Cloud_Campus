@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { FaBook, FaGraduationCap } from "react-icons/fa";
 import { SiOrcid, SiResearchgate } from "react-icons/si";
 import Footer from "../../components/Footer";
@@ -98,9 +98,9 @@ function Teacher() {
     <div className="pages">
       <Navbar></Navbar>
       <Section text={"Faculty & Staff"}></Section>
-      <div class="container">
+      <div className="container">
         <h2>Chairman & Coordinator</h2>
-        <div class="row">
+        <div className="row">
           {Sir.map((Teacher) => (
             <>
               {Teacher?.role == "Chairman & Associate Professor" ? (
@@ -117,13 +117,13 @@ function Teacher() {
           ))}
         </div>
         <h2>Professor</h2>
-        <div class="row">
+        <div className="row">
           {Sir.map((Teacher) => (
             <>{Teacher?.role == "Professor" ? single(Teacher) : <></>}</>
           ))}
         </div>
         <h2>Associate Professor</h2>
-        <div class="row">
+        <div className="row">
           {Sir.map((Teacher) => (
             <>
               {Teacher?.role == "Associate Professor" ? single(Teacher) : <></>}
@@ -131,7 +131,7 @@ function Teacher() {
           ))}
         </div>
         <h2>Assistant Professor</h2>
-        <div class="row">
+        <div className="row">
           {Sir.map((Teacher) => (
             <>
               {Teacher?.role == "Assistant Professor" ? single(Teacher) : <></>}
@@ -139,13 +139,13 @@ function Teacher() {
           ))}
         </div>
         <h2>Lecturer</h2>
-        <div class="row">
+        <div className="row">
           {Sir.map((Teacher) => (
             <>{Teacher?.role == "Lecturer" ? single(Teacher) : <></>}</>
           ))}
         </div>
         <h2>Assistant Lecturer</h2>
-        <div class="row">
+        <div className="row">
           {Sir.map((Teacher) => (
             <>
               {Teacher?.role == "Assistant Lecturer" ? single(Teacher) : <></>}

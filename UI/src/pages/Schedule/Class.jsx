@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { SiGoogleclassroom } from "react-icons/si";
 import Footer from "../../components/Footer";
-import Links from "../../components/Links";
 import Navbar from "../../components/Navbar";
 import Section from "../../components/Section";
 import "./Class.css";
@@ -25,12 +24,12 @@ function Class() {
   function single(section) {
     return (
       <>
-        <a key={section?._id} href={section?.image} target="_blank">
+        <a key={section?._id} href={section?.image} target="_blank" rel="noreferrer">
           <li key={section?._id}>
-            <div class="icon">
+            <div className="icon">
               <SiGoogleclassroom />
             </div>
-            <div class="title">{section?.name}</div>
+            <div className="title">{section?.name}</div>
           </li>
         </a>
       </>

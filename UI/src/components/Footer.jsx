@@ -1,6 +1,5 @@
 // File: src/components/Footer.jsx
 
-import React from "react";
 import { Link } from "react-router-dom";
 import cc from "../assets/Cloud_Campus.png";
 
