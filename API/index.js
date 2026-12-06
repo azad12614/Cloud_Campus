@@ -1,10 +1,10 @@
 require("dotenv").config();
 const express = require("express");
-const path = require("path");
 const app = express();
 const cors = require("cors");
 const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const { createAuth } = require("./auth");
+const { parseAllowedOrigins } = require("./cors-origins");
 const port = process.env.PORT || 3000;
 
 const auth = createAuth({
@@ -12,10 +12,18 @@ const auth = createAuth({
   jwtSecret: process.env.JWT_SECRET,
 });
 
-app.use(cors());
+app.use(cors({ origin: parseAllowedOrigins(process.env.CORS_ORIGINS) }));
 app.use(express.json());
 app.post("/login", auth.login);
 app.use(auth.requireAdminForWrites);
+
+// Reject a bad id with 400 before any handler runs.
+app.param("id", (req, res, next, id) => {
+  if (!ObjectId.isValid(id)) {
+    return res.status(400).send({ error: "Invalid id" });
+  }
+  return next();
+});
 
 // https://github.com/iamshaunjp/MERN-Auth-Tutorial/tree/lesson-17
 // https://www.youtube.com/watch?v=3yaHWZdH0FM&list=PL4cUxeGkcC9g8OhpOZxNdhXggFz2lOuCT&index=10&ab_channel=NetNinja
@@ -199,15 +207,11 @@ async function run() {
 }
 run().catch(console.dir);
 
-app.use(express.static(__dirname + "../../UI"));
-
+// The frontends call this on load to wake the server.
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "UI", "index.html"));
+  res.send("Cloud Campus API");
 });
 
 app.listen(port, () => {
   console.log(`Example app listening at http://localhost:${port}`);
-  console.log(
-    `Example app listening at https://cloud-campus-backend.onrender.com/`
-  );
 });
