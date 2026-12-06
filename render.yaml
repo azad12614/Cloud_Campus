@@ -1,0 +1,47 @@
+# Render Blueprint: the API (web service) and the UI (static site). Render reads this file from the repo root.
+services:
+  - type: web
+    name: cloud-campus-backend
+    runtime: node
+    rootDir: API
+    plan: free
+    region: singapore
+    autoDeployTrigger: "off"
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 24.18.0
+      - key: NODE_ENV
+        value: production
+      # Number of proxy hops in front of the API. Render uses 1 (verify once, see docs/full-plan.md).
+      - key: TRUST_PROXY
+        value: "1"
+      # Render creates a random value once. It does not change on later deploys.
+      - key: JWT_SECRET
+        generateValue: true
+      # Secrets. Render asks for them when the Blueprint is created.
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DB_URL
+        sync: false
+      # Origin of the hosted UI, no path and no trailing slash. Comma separated for more than one.
+      - key: CORS_ORIGINS
+        value: https://cloud-campus.onrender.com
+
+  - type: web
+    name: cloud-campus
+    runtime: static
+    rootDir: UI
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: 24.18.0
+    # The API address comes from UI/.env.production (VITE_API_URL) at build time.
+    routes:
+      # Send every path to the app so /admin and other routes work on refresh.
+      - type: rewrite
+        source: /*
+        destination: /index.html
