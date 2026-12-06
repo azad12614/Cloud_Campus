@@ -4,10 +4,18 @@ const path = require("path");
 const app = express();
 const cors = require("cors");
 const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
+const { createAuth } = require("./auth");
 const port = process.env.PORT || 3000;
+
+const auth = createAuth({
+  adminPassword: process.env.ADMIN_PASSWORD,
+  jwtSecret: process.env.JWT_SECRET,
+});
 
 app.use(cors());
 app.use(express.json());
+app.post("/login", auth.login);
+app.use(auth.requireAdminForWrites);
 
 // https://github.com/iamshaunjp/MERN-Auth-Tutorial/tree/lesson-17
 // https://www.youtube.com/watch?v=3yaHWZdH0FM&list=PL4cUxeGkcC9g8OhpOZxNdhXggFz2lOuCT&index=10&ab_channel=NetNinja
