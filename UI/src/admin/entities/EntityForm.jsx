@@ -77,8 +77,8 @@ function EntityFields({ slug, entity, id }) {
   }
 
   return (
-    <section className="mx-auto max-w-xl p-6">
-      <h1 className="mb-4 text-2xl font-semibold">
+    <section className="mx-auto max-w-xl p-6 md:p-8">
+      <h1 className="mb-4 text-3xl font-semibold text-brand-ink">
         {isEdit ? "Edit" : "Add"} {entity.label}
       </h1>
 
@@ -86,9 +86,9 @@ function EntityFields({ slug, entity, id }) {
       {status === "error" && <p role="alert">Could not load this {entity.label}.</p>}
 
       {status === "ready" && (
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4 rounded-lg border border-slate-200 border-t-4 border-t-brand bg-white p-6 shadow-sm">
           {entity.fields.map((field) => (
-            <label key={field.name} className="flex flex-col gap-1">
+            <label key={field.name} className="flex flex-col gap-1 text-sm font-medium">
               {field.label}
               <input
                 type="text"
@@ -103,7 +103,7 @@ function EntityFields({ slug, entity, id }) {
             </label>
           ))}
           {error !== null && (
-            <p role="alert" className="text-orange">
+            <p role="alert" className="text-sm text-red-700">
               {error}
             </p>
           )}
