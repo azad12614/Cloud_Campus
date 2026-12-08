@@ -1,4 +1,5 @@
-// CourseList.js 
+// CourseList.js
+import Button from "../../components/Button";
 
 const CourseList = ({ courses, onDeleteCourse, calculateGPA, totalCredit }) => {
     return (
@@ -16,7 +17,7 @@ const CourseList = ({ courses, onDeleteCourse, calculateGPA, totalCredit }) => {
                         <li>{course.courseName}</li>
                         <li>{course.creditHours}</li>
                         <li>{course.grade}</li>
-                        <li><button onClick={() => onDeleteCourse(index)}>Delete</button></li>
+                        <li><Button variant="danger" size="sm" onClick={() => onDeleteCourse(index)}>Delete</Button></li>
                     </ul>
                 ))}
             </div>

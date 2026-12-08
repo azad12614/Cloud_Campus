@@ -1,6 +1,7 @@
 // File: src/components/Hero.jsx
 
 import "./Hero.css";
+import Button from "./Button";
 import aiHero from "../assets/IIUC_CSE.png";
 
 function Hero() {
@@ -32,17 +33,10 @@ function Hero() {
 
           {/* CTA Buttons */}
           <div className="hero-buttons">
-            <a href="/courses" className="btn-primary">
-              Get Started
-            </a>
-            <a
-              href="https://iciset.iiuc.ac.bd/"
-              target="_blank"
-              rel="noreferrer"
-              className="btn-outline"
-            >
+            <Button href="/courses">Get Started</Button>
+            <Button href="https://iciset.iiuc.ac.bd/" variant="outline">
               Explore Research
-            </a>
+            </Button>
           </div>
         </div>
 

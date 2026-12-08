@@ -1,5 +1,6 @@
 // CourseForm.js 
 import { useState } from 'react';
+import Button from '../../components/Button';
 
 const CourseForm = ({ onAddCourse }) => {
     const [courseName, setCourseName] = useState('');
@@ -66,7 +67,7 @@ const CourseForm = ({ onAddCourse }) => {
             </div>
             <div>
                 <p style={{ opacity: 0 }}>-</p>
-                <button onClick={handleAddCourse}>Add</button>
+                <Button size="sm" onClick={handleAddCourse}>Add</Button>
             </div>
         </div>
     );

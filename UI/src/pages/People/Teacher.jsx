@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState } from "react";
 import { FaBook, FaGraduationCap } from "react-icons/fa";
 import { SiOrcid, SiResearchgate } from "react-icons/si";
 import Footer from "../../components/Footer";
+import Button from "../../components/Button";
 import Navbar from "../../components/Navbar";
 import Section from "../../components/Section";
 import { API_URL } from "../../config.js";
@@ -71,7 +72,9 @@ function Teacher() {
                     <h4 className="designation">B.Sc.: {Teacher?.bsc}</h4>
                     <div className="modal-action">
                       <form method="dialog">
-                        <button className="edu-close-btn">Close</button>
+                        <Button type="submit" variant="outline" size="sm" className="edu-close-btn">
+                          Close
+                        </Button>
                       </form>
                     </div>
                   </div>

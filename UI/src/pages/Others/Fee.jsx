@@ -1,5 +1,6 @@
 // src/pages/Fee.jsx
 import Footer from "../../components/Footer";
+import Button from "../../components/Button";
 import Navbar from "../../components/Navbar";
 import Section from "../../components/Section";
 import "./Fee.css";
@@ -119,14 +120,13 @@ function Fee() {
       </div>
 
       <div className="fee-calculator">
-        <a
+        <Button
+          size="sm"
           className="fee-calculator-btn"
           href="https://www.iiuc.ac.bd/home/fee-calculator"
-          target="_blank"
-          rel="noreferrer"
         >
           Fee Calculator
-        </a>
+        </Button>
       </div>
 
       <Footer />

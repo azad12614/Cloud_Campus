@@ -138,17 +138,69 @@ ul {
   padding: var(--space-md);
 }
 
+/* Buttons: one system for the whole public site.
+   .btn-primary and .btn-outline are the main actions. .btn-danger is for delete.
+   .btn-sm is the compact size. */
+.btn-primary,
+.btn-outline,
+.btn-danger {
+  display: inline-block;
+  font-family: inherit;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: 1.2;
+  padding: var(--space-sm) var(--space-lg);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--rounded-md);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
 .btn-primary {
   background-color: var(--color-primary);
   color: var(--text-dark);
-  padding: 1rem 2rem;
-  border-radius: var(--rounded-md);
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+  box-shadow: 0 0 12px rgba(2, 169, 247, 0.35);
 }
 
 .btn-primary:hover {
-  color: var(--text-light);
   background-color: var(--color-hover);
+  border-color: var(--color-hover);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.btn-outline:hover {
+  background: var(--bg-glass);
+  color: var(--text-light);
+  transform: translateY(-2px);
+}
+
+.btn-danger {
+  background: transparent;
+  border-color: #f87171;
+  color: #f87171;
+}
+
+.btn-danger:hover {
+  background: rgba(248, 113, 113, 0.15);
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  font-size: var(--fs-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded-sm);
+}
+
+.btn-primary:disabled,
+.btn-outline:disabled,
+.btn-danger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }

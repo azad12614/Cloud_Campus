@@ -94,45 +94,6 @@
   flex-wrap: wrap;
 }
 
-/* Primary CTA button */
-.btn-primary {
-  background-color: var(--color-primary);
-  color: var(--text-dark);
-  padding: var(--space-sm) var(--space-lg);
-  font-size: var(--fs-md);
-  font-weight: 700;
-  border: none;
-  border-radius: var(--rounded-md);
-  text-decoration: none;
-  box-shadow: 0 0 20px var(--color-primary);
-  transition: all 0.3s ease;
-}
-
-.btn-primary:hover {
-  background-color: var(--color-secondary);
-  box-shadow: 0 0 30px var(--color-primary);
-  transform: translateY(-2px);
-}
-
-/* Outline-style CTA button */
-.btn-outline {
-  background: transparent;
-  border: 2px solid var(--color-primary);
-  padding: 0.8rem 2rem;
-  border-radius: var(--rounded-md);
-  color: var(--color-primary);
-  text-decoration: none;
-  font-size: var(--fs-md);
-  font-weight: 700;
-  transition: all 0.3s ease;
-}
-
-.btn-outline:hover {
-  color: var(--text-light);
-  background: var(--bg-glass);
-  transform: translateY(-2px);
-}
-
 /* Image container */
 .hero-image {
   display: flex;
