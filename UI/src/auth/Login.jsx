@@ -40,21 +40,33 @@ function Login() {
   }
 
   return (
-    <main className="relative grid min-h-screen place-items-center overflow-hidden bg-[#0b1c24] p-6">
+    <main className="relative grid min-h-screen place-items-center overflow-hidden bg-[#022e3c] p-6">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.12]"
-        style={{ backgroundImage: `url(${gridUrl})`, backgroundSize: "cover" }}
+        className="pointer-events-none absolute inset-0 opacity-[0.1]"
+        style={{ backgroundImage: `url("${gridUrl}")`, backgroundSize: "cover" }}
       />
-      <div className="relative w-full max-w-sm rounded-2xl border border-brand-accent/20 bg-brand-navy p-8 shadow-[0_0_12px_rgba(2,169,247,0.12)]">
+      <div className="relative w-full max-w-sm rounded-2xl border border-brand-accent/20 bg-[#0b1c24]/80 p-8 shadow-[0_0_12px_rgba(2,169,247,0.12)]">
         <div className="mb-4 flex justify-center">
           <img src={logo} alt="Cloud Campus" className="h-16 w-auto" />
         </div>
         <p className="text-center text-xs font-semibold uppercase tracking-widest text-brand-accent">
           Cloud Campus
         </p>
-        <h1 className="mb-6 text-center text-3xl font-semibold text-white">Admin sign in</h1>
+        <h1 className="mb-6 text-center text-4xl font-bold uppercase tracking-[0.2em] text-white [font-family:var(--font-ibm)]">
+          Login
+        </h1>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          {/* Decoy: this value is never read or sent. The server checks the password only. */}
+          <label htmlFor="admin-email" className="text-sm font-medium text-slate-200">
+            Email
+          </label>
+          <input
+            id="admin-email"
+            type="email"
+            className="w-full rounded-md border border-white/20 bg-brand-ink px-3 py-2 text-white outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/40"
+            autoComplete="username"
+          />
           <label htmlFor="admin-password" className="text-sm font-medium text-slate-200">
             Password
           </label>
