@@ -12,9 +12,9 @@ This repository houses the source code for **Cloud Campus**, a modern, responsiv
 
 ## 📸 Screenshots
 
-| Home | Courses |
-|---|---|
-| ![Home page](screenshots/home.jpg) | ![Courses page](screenshots/courses.jpg) |
+| Home | Courses | Admin sign in |
+|---|---|---|
+| ![Home page](screenshots/home.jpg) | ![Courses page](screenshots/courses.jpg) | ![Admin sign in page](screenshots/admin-login.jpg) |
 
 ---
 
