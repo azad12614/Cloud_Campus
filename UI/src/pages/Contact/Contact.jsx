@@ -1,5 +1,6 @@
 // src/pages/Contact.jsx
 import Footer from "../../components/Footer";
+import Button from "../../components/Button";
 import Navbar from "../../components/Navbar";
 import Section from "../../components/Section";
 import "./Contact.css";
@@ -79,9 +80,7 @@ const Contact = () => {
               <input type="text" placeholder="Your Name" required />
               <input type="email" placeholder="Your Email" required />
               <textarea rows="5" placeholder="Your Message" required></textarea>
-              <button type="submit" className="btn-primary">
-                Send Message
-              </button>
+              <Button type="submit">Send Message</Button>
             </form>
           </div>
         </div>

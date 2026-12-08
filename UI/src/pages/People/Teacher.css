@@ -316,13 +316,5 @@
 }
 
 .edu-close-btn {
-  padding: 6px 12px;
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  background: var(--bg-light);
-  color: var(--text-dark);
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
   margin: 1px calc(50% - 30px);
 }

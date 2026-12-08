@@ -94,26 +94,6 @@ input {
   border-radius: 0.25rem;
 }
 
-.section button {
-  padding: 8px 10px;
-  outline: none;
-  background-color: #fff;
-  color: #000000;
-  border: 1px solid #1d9bf0;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: 0.5s all;
-  font-size: 2rem;
-}
-
-.section button:hover {
-  color: white;
-  background-color: black;
-  border-color: rgb(47, 196, 255);
-  border-width: 1px;
-}
-
 .section1 select {
   font-size: 2rem;
   padding: 9px 3px;

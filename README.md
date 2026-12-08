@@ -10,6 +10,14 @@ This repository houses the source code for **Cloud Campus**, a modern, responsiv
 
 ---
 
+## 📸 Screenshots
+
+| Home | Courses | Admin sign in |
+|---|---|---|
+| ![Home page](screenshots/home.jpg) | ![Courses page](screenshots/courses.jpg) | ![Admin sign in page](screenshots/admin-login.jpg) |
+
+---
+
 ## ✨ Features
 
 - 🔝 **Hero Section** – Bold introduction to the CSE department.
@@ -45,19 +53,13 @@ This repository houses the source code for **Cloud Campus**, a modern, responsiv
 - [Abdur](https://github.com/abdur65)
 - [Azad](https://github.com/azad12614)
 
+**My part (Azad):** full stack work on the API, the admin panel and the public UI, plus ideas, research and data collection, including the class schedule tables.
+
 ---
 
 ## 👨‍💻 Development Timeline
 
 This project was collaboratively developed over **5-6 months** as part of a team-based software engineering assignment.
-
----
-
-## 👥 Team Members
-
-- [Ariful](https://github.com/ariful213026)
-- [Abdur](https://github.com/abdur65)
-- [Azad](https://github.com/azad12614)
 
 ---
 
