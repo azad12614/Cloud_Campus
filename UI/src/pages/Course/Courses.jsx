@@ -1,45 +1,26 @@
-import { useEffect, useState } from "react";
+import { useState, useMemo } from "react";
 import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
 import Section from "../../components/Section";
-import { API_URL } from "../../config.js";
+import { useEntityApi } from "../../useEntityApi.js";
 import "./Courses.css";
 
 function Course() {
-  const [courses, setCourses] = useState([]);
+  const { data } = useEntityApi("/all-courses");
   const [activeTab, setActiveTab] = useState("1");
-  const [semesterCredits, setSemesterCredits] = useState({});
   const semesters = ["1", "2", "3", "4", "5", "6", "7", "8"];
 
-  const calculateSemesterCredits = (coursesData) => {
+  const semesterCredits = useMemo(() => {
     const credits = {};
-    coursesData.forEach((course) => {
+    (data ?? []).forEach((course) => {
       if (course.semester && course.credit) {
         const semester = course.semester.toString();
         credits[semester] =
           (credits[semester] || 0) + parseInt(course.credit, 10) || 0; // Parse credit as integer, handle missing values
       }
     });
-    setSemesterCredits(credits);
-  };
-
-  useEffect(() => {
-    const fetchCourses = async () => {
-      try {
-        const res = await fetch(`${API_URL}/all-courses`);
-        if (!res.ok) {
-          throw new Error(`HTTP error! status: ${res.status}`);
-        }
-        const data = await res.json();
-        setCourses(data);
-        calculateSemesterCredits(data);
-      } catch (error) {
-        console.error("Error fetching courses:", error);
-      }
-    };
-
-    fetchCourses();
-  }, []);
+    return credits;
+  }, [data]);
 
   const renderCourseItem = (course) => (
     <div className="ag-courses_item" key={course._id}>
@@ -74,7 +55,7 @@ function Course() {
         Total Credits: {semesterCredits[semester] || 0}
       </div>
       <div className="ag-courses_box">
-        {courses.map((course) =>
+        {(data ?? []).map((course) =>
           course.semester === semester ? renderCourseItem(course) : null
         )}
       </div>

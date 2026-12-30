@@ -1,42 +1,23 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { apiFetch } from "../../api.js";
-import { API_URL } from "../../config.js";
 import { useEntity } from "./useEntity.js";
+import { useEntityApi } from "../../useEntityApi.js";
 
 function EntityList() {
   const { slug, entity } = useEntity();
   if (entity === null) return <Navigate to="/admin" replace />;
-  // The key remounts the table when the entity changes, so its state starts fresh.
-  return <EntityTable key={slug} slug={slug} entity={entity} />;
+  return <EntityTable key={entity.label} slug={slug} entity={entity} />;
 }
 
 function EntityTable({ slug, entity }) {
-  const [rows, setRows] = useState([]);
-  const [status, setStatus] = useState("loading");
+  const { data, loading, error } = useEntityApi(entity.api.list);
+  const [deletedIds, setDeletedIds] = useState(new Set());
   const [search, setSearch] = useState("");
   const [confirmId, setConfirmId] = useState(null);
   const [message, setMessage] = useState(null);
 
-  useEffect(() => {
-    let isCurrent = true;
-    fetch(`${API_URL}${entity.api.list}`)
-      .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json();
-      })
-      .then((data) => {
-        if (!isCurrent) return;
-        setRows(data);
-        setStatus("ready");
-      })
-      .catch(() => {
-        if (isCurrent) setStatus("error");
-      });
-    return () => {
-      isCurrent = false;
-    };
-  }, [entity]);
+  const rows = (data ?? []).filter((row) => !deletedIds.has(row._id));
 
   const needle = search.trim().toLowerCase();
   const visibleRows = rows.filter((row) =>
@@ -45,13 +26,22 @@ function EntityTable({ slug, entity }) {
 
   async function handleDelete(id) {
     setMessage(null);
+    setDeletedIds((prev) => {
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
     const response = await apiFetch(`${entity.api.remove}/${id}`, { method: "DELETE" });
     setConfirmId(null);
     if (!response.ok) {
+      setDeletedIds((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
       setMessage(`Could not delete (HTTP ${response.status}).`);
       return;
     }
-    setRows((current) => current.filter((row) => row._id !== id));
   }
 
   return (
@@ -76,11 +66,13 @@ function EntityTable({ slug, entity }) {
           {message}
         </p>
       )}
-      {status === "loading" && <p>Loading...</p>}
-      {status === "error" && <p role="alert">Could not load {entity.plural}.</p>}
-      {status === "ready" && visibleRows.length === 0 && <p>No {entity.plural} found.</p>}
+      {loading && <p>Loading...</p>}
+      {error !== null && <p role="alert">Could not load {entity.plural}.</p>}
+      {!loading && error === null && visibleRows.length === 0 && (
+        <p>No {entity.plural} found.</p>
+      )}
 
-      {status === "ready" && visibleRows.length > 0 && (
+      {!loading && error === null && visibleRows.length > 0 && (
         <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
           <table className="d-table d-table-zebra">
             <thead>

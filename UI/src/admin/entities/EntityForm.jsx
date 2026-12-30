@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { apiFetch } from "../../api.js";
-import { API_URL } from "../../config.js";
 import { useEntity } from "./useEntity.js";
+import { useEntityApi } from "../../useEntityApi.js";
 
 function EntityForm() {
   const { slug, entity } = useEntity();
@@ -15,38 +15,18 @@ function EntityForm() {
 function EntityFields({ slug, entity, id }) {
   const navigate = useNavigate();
   const isEdit = id !== undefined;
+  const apiPath = isEdit ? `${entity.api.one}/${id}` : null;
+  const { data, error: fetchError } = useEntityApi(apiPath ? `/${apiPath}` : null);
 
-  const [values, setValues] = useState(() =>
-    Object.fromEntries(entity.fields.map(({ name }) => [name, ""]))
-  );
-  const [status, setStatus] = useState(isEdit ? "loading" : "ready");
+  const initialValues = data !== null
+    ? Object.fromEntries(entity.fields.map(({ name }) => [name, data[name] ?? ""]))
+    : Object.fromEntries(entity.fields.map(({ name }) => [name, ""]));
+
+  const [values, setValues] = useState(initialValues);
   const [error, setError] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
 
-  useEffect(() => {
-    if (!isEdit) return undefined;
-    let isCurrent = true;
-    fetch(`${API_URL}${entity.api.one}/${id}`)
-      .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json();
-      })
-      .then((data) => {
-        if (!isCurrent) return;
-        if (data === null) {
-          setStatus("error");
-          return;
-        }
-        setValues(Object.fromEntries(entity.fields.map(({ name }) => [name, data[name] ?? ""])));
-        setStatus("ready");
-      })
-      .catch(() => {
-        if (isCurrent) setStatus("error");
-      });
-    return () => {
-      isCurrent = false;
-    };
-  }, [entity, id, isEdit]);
+  const status = fetchError !== null ? "error" : (!isEdit || data !== null) ? "ready" : "loading";
 
   async function handleSubmit(event) {
     event.preventDefault();
